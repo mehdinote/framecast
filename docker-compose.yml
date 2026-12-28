@@ -1,0 +1,18 @@
+services:
+  framecast:
+    build: .
+    image: framecast:latest
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:4310:4310"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    volumes:
+      - framecast-data:/data
+    restart: unless-stopped
+
+volumes:
+  framecast-data:

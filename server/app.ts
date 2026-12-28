@@ -271,7 +271,7 @@ export function createApp(options: AppOptions) {
       destination: (_req, _file, cb) => cb(null, mediaDir),
       filename: (_req, _file, cb) => cb(null, `upload-${randomUUID()}.tmp`),
     }),
-    limits: { fileSize: maxUploadMb * 1024 * 1024, files: 2, fields: 12, fieldSize: 64 * 1024 },
+    limits: { fileSize: Math.floor(maxUploadMb * 1024 * 1024), files: 2, fields: 12, fieldSize: 64 * 1024 },
   }).fields([{ name: "video", maxCount: 1 }, { name: "thumbnail", maxCount: 1 }]);
 
   app.post("/api/videos", requireOwner, upload, async (req, res) => {

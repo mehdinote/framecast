@@ -118,7 +118,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .art-wave i { width: 3px; background: #d4c3f580; border-radius: 3px; }
 .art-person { position: absolute; width: 49px; height: 49px; right: 16px; bottom: 15px; border-radius: 50%; background: #d7b7a4; border: 2px solid #eee4ff; overflow: hidden; }
 .art-person div { position: absolute; width: 18px; height: 18px; background: #765b72; border-radius: 50%; top: 9px; left: 14px; box-shadow: 0 25px 0 7px #765b72; }
-.art-chip { position: absolute; bottom: -15px; left: -25px; background: #eee7ff; color: #392b51; padding: 9px 13px; border-radius: 8px; font-size: 10px; font-weight: 600; box-shadow: 0 8px 25px #0005; transform: rotate(-7deg); }
+.art-chip { position: absolute; bottom: -22px; left: -45px; background: #eee7ff; color: #392b51; padding: 9px 13px; border-radius: 8px; font-size: 10px; font-weight: 600; box-shadow: 0 8px 25px #0005; transform: rotate(-7deg); }
 .art-chip span { margin-right: 5px; }
 
 .stats { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--border); border-radius: 11px; margin: 20px 0 30px; background: var(--panel); }
@@ -159,7 +159,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .privacy-password { color: #f0ce91; }
 .card-body { padding: 15px 15px 0; }
 .card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
-.card-title { font-size: 14px; font-weight: 550; line-height: 1.45; letter-spacing: -.15px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; padding-top: 3px; }
+.card-title { font-size: 14px; font-weight: 550; line-height: 1.45; letter-spacing: -.15px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; padding-top: 3px; }
 .card-title:hover { color: var(--accent); }
 .card-menu-wrap { position: relative; margin: -3px -6px 0 0; }
 .card-menu-wrap > .icon-btn { width: 27px; height: 27px; }
