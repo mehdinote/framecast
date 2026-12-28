@@ -34,6 +34,26 @@ npm run build
 ADMIN_TOKEN="replace-with-a-long-random-secret" npm start
 ```
 
+## Deploy to Vercel
+
+The Vercel deployment uses a serverless API and a **private Vercel Blob store**. Browsers upload videos and thumbnails directly to Blob, and each video's metadata, chapters, comments, and reactions are stored as JSON in the same store. Share links work across browsers and devices. The self-hosted Express, SQLite, and Docker setup remains unchanged.
+
+1. Import this repository into Vercel. The included `vercel.json` selects Vite and runs `npm run build:vercel`.
+2. Create a private Blob store and connect it to the project for Production and Preview. The connection provides `BLOB_STORE_ID` for OIDC authentication; `BLOB_READ_WRITE_TOKEN` is also supported.
+3. Deploy. If Blob was connected after the first deployment, redeploy so the function receives the storage settings.
+
+On the hosted site, visitors can publish recordings without an account. Editing access is tied to a signed cookie in the browser that published the video, so clearing that browser's cookies removes editing access. Each visitor's edits to demo videos are separate from other visitors' views. Passcode-protected videos are delivered through short-lived signed media URLs after access checks.
+
+Hosted videos use non-destructive playback trimming. Uploads default to a maximum of 200 MB per video, and the hosted storage limit defaults to 800 MB.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `ADMIN_TOKEN` | unset | Optional token that allows an administrator to manage every hosted video |
+| `FRAMECAST_RESTRICTED` | `false` | Set to `true` together with `ADMIN_TOKEN` to allow only the administrator to publish |
+| `MAX_UPLOAD_MB` | `200` | Maximum hosted video size |
+| `MAX_STORAGE_MB` | `800` | Maximum total size of hosted media |
+| `SESSION_SECRET` | generated | Optional secret for signing cookies; otherwise generated and stored in private Blob storage |
+
 ## Watch and discuss
 
 ![Framecast watch page](docs/watch-page.jpg)

@@ -515,7 +515,7 @@ function WatchContent({ id, viewer }: { id: string; viewer: boolean }) {
           <button className="btn primary" disabled={busy || trimEnd - trimStart < 0.1} onClick={() => void applyTrim("playback")}><Scissors size={16} /> Save playback trim</button>
           <p className="hint">Changes playback boundaries instantly without re-encoding.</p>
           <button className="btn" disabled={busy || !session.ffmpeg || trimEnd - trimStart < 0.1} onClick={() => void applyTrim("ffmpeg")}><Download size={16} />{busy ? "Processing…" : "Export trimmed video"}</button>
-          <p className="hint">{session.ffmpeg ? "Creates a shorter file for downloads and playback using FFmpeg." : "FFmpeg is not installed. Playback trimming is still available."}</p>
+          <p className="hint">{session.ffmpeg ? "Creates a shorter file for downloads and playback using FFmpeg." : session.hosted ? "Playback trimming is available on this hosted site. Export shorter files with a self-hosted server." : "FFmpeg is not installed. Playback trimming is still available."}</p>
           <div className="divider" />
           <button className="btn ghost" disabled={busy || (!video.trimmed && video.trimStart === 0 && video.trimEnd === video.duration)} onClick={() => void restore()}><RotateCcw size={15} /> Restore original</button>
         </div>}
@@ -557,7 +557,7 @@ function WatchContent({ id, viewer }: { id: string; viewer: boolean }) {
           <Icon size={18} /><span><strong>{label}</strong><small>{description}</small></span>
         </label>)}
         {privacy === "password" && <label className="field">Passcode<input type="password" minLength={4} maxLength={128} required={video.privacy !== "password"} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder={video.privacy === "password" ? "Leave blank to keep current passcode" : "At least 4 characters"} autoComplete="new-password" /></label>}
-        {!session.authRequired && <p className="hint">This workspace is in local mode. Set ADMIN_TOKEN on your server to separate owner controls from viewer access.</p>}
+        {session.hosted ? <p className="hint">Your editing access is saved in this browser. Anyone with the link can watch according to the video's visibility setting.</p> : !session.authRequired && <p className="hint">This workspace is in local mode. Set ADMIN_TOKEN on your server to separate owner controls from viewer access.</p>}
         {formError && <div className="alert">{formError}</div>}
         <div className="row between">
           <Link className="btn ghost" to={`/v/${id}?viewer=1`} onClick={() => setModal(null)}><Eye size={15} /> Preview as viewer</Link>

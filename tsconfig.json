@@ -30,6 +30,7 @@
     "shared",
     "tests",
     "vite.config.ts",
-    "scripts"
+    "scripts",
+    "api"
   ]
 }

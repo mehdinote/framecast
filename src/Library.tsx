@@ -162,7 +162,7 @@ export default function Library() {
           <div className="card-body">
             <div className="card-title-row">
               <Link to={`/v/${v.id}`} className="card-title" title={v.title}>{v.title}</Link>
-              {session.owner && <div className="card-menu-wrap">
+              {session.owner && v.canManage !== false && <div className="card-menu-wrap">
                 <button className="icon-btn" aria-label={`Manage ${v.title}`} aria-expanded={menu === v.id} onClick={() => setMenu(menu === v.id ? null : v.id)}><MoreHorizontal size={19} /></button>
                 {menu === v.id && <div className="dropdown">
                   <button onClick={() => { setRename(v); setTitle(v.title); setMenu(null); }}><Pencil size={15} /> Rename</button>

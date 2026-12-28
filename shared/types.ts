@@ -7,6 +7,7 @@ export interface Comment { id: string; author: string; body: string; time: numbe
 export interface Reaction { id: string; emoji: Emoji; time: number; createdAt: string }
 
 export interface Video {
+  canManage?: boolean;
   id: string;
   title: string;
   description: string;
@@ -36,6 +37,8 @@ export interface VideoDetail extends Video {
 }
 
 export interface Session {
+  hosted?: boolean;
+  admin?: boolean;
   owner: boolean;
   authRequired: boolean;
   ffmpeg: boolean;

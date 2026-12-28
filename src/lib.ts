@@ -138,6 +138,9 @@ export interface UploadMeta {
 }
 
 export function uploadClip(clip: ClipInfo, meta: UploadMeta, progress: (n: number) => void): Promise<Video> {
+  if (import.meta.env.VITE_STORAGE_MODE === "vercel") {
+    return import("./cloud-upload").then((module) => module.uploadCloudClip(clip, meta, progress));
+  }
   return new Promise((resolve, reject) => {
     const form = new FormData();
     const mp4 = clip.blob.type.includes("mp4") || (clip.blob instanceof File && /\.mp4$/i.test(clip.blob.name));

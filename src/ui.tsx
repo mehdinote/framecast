@@ -113,29 +113,29 @@ export function Shell({ children }: { children: ReactNode }) {
   return <div className="app-shell">
     <aside className="sidebar">
       <Logo />
-      <div className="workspace"><span className="workspace-avatar">F</span><div><strong>Personal studio</strong><small>Self-hosted workspace</small></div></div>
+      <div className="workspace"><span className="workspace-avatar">F</span><div><strong>Personal studio</strong><small>{session.hosted ? "Hosted workspace" : "Self-hosted workspace"}</small></div></div>
       <div className="nav-label">WORKSPACE</div>
       <nav>
         <NavLink to="/" end className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Layers size={17} /> Video library</NavLink>
         {session.owner && <NavLink to="/record" className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Video size={17} /> Recording studio</NavLink>}
       </nav>
       <div className="sidebar-bottom">
-        <div className="storage-card"><HardDrive size={17} /><strong>Your videos stay yours</strong><p>Recordings are stored on your own Framecast server.</p></div>
+        <div className="storage-card"><HardDrive size={17} /><strong>Your videos stay yours</strong><p>{session.hosted ? "Recordings are stored in the cloud. Only you can edit the videos you publish." : "Recordings are stored on your own Framecast server."}</p></div>
         <button className="nav-item" onClick={() => setHelp(true)}><CircleHelp size={17} /> Keyboard shortcuts</button>
-        {session.authRequired && (session.owner
+        {session.authRequired && ((session.hosted ? session.admin : session.owner)
           ? <button className="nav-item" onClick={async () => {
               try { await send("/api/session", "DELETE"); await refresh(); }
               catch (e) { toast(errorMessage(e), true); }
             }}><LogOut size={17} /> Sign out</button>
           : <button className="nav-item" onClick={() => setLogin(true)}><LockKeyhole size={17} /> Owner sign in</button>)}
-        <div className="profile"><span className="avatar">F</span><div><strong>{session.owner ? "Workspace owner" : "Viewer"}</strong><small><ShieldCheck size={11} /> {session.authRequired ? "Protected workspace" : "Local workspace"}</small></div></div>
+        <div className="profile"><span className="avatar">F</span><div><strong>{session.hosted && !session.admin ? (session.owner ? "Guest creator" : "Viewer") : session.owner ? "Workspace owner" : "Viewer"}</strong><small><ShieldCheck size={11} /> {session.hosted ? "Browser-based ownership" : session.authRequired ? "Protected workspace" : "Local workspace"}</small></div></div>
       </div>
     </aside>
     <div className="main-shell">
       <header className="topbar">
         <div className="breadcrumb"><span>Studio</span><span className="slash">/</span><strong>{location.pathname === "/" ? "Library" : location.pathname === "/record" ? "New recording" : location.pathname.startsWith("/v/") ? "Watch video" : "Not found"}</strong></div>
         <div className="topbar-right">
-          <span className="server-status"><i /> Self-hosted</span>
+          <span className="server-status"><i /> {session.hosted ? "Cloud hosted" : "Self-hosted"}</span>
           {session.owner && location.pathname !== "/record" && <Link to="/record" className="btn primary small"><Plus size={16} /> New recording</Link>}
         </div>
       </header>
