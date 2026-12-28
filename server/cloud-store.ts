@@ -63,12 +63,12 @@ export function createBlobStore(): CloudStore {
     },
     async list(prefix) {
       const objects: StoredObject[] = [];
-      let pageToken: string | undefined;
+      let cursor: string | undefined;
       do {
-        const page = await list({ prefix, pageToken, limit: 1000 });
+        const page = await list({ prefix, cursor, limit: 1000 });
         objects.push(...page.blobs);
-        pageToken = page.hasMore ? page.pageToken : undefined;
-      } while (pageToken);
+        cursor = page.hasMore ? page.cursor : undefined;
+      } while (cursor);
       return objects;
     },
     async info(pathname) {
